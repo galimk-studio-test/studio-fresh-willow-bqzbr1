@@ -3,10 +3,32 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
+        <meta name="color-scheme" content="light dark" />
+        <title>Studio One</title>
     </head>
     <body>
-        <div id="app"></div>
+        <div id="app" aria-live="polite">
+            <main class="widget-body">
+                <section class="state-panel state-loading" data-state="loading" aria-label="Loading">
+                    <span class="skeleton-line" aria-hidden="true"></span>
+                </section>
+                <section class="state-panel state-empty" data-state="empty" aria-label="Empty">
+                    <p>Nothing to show just yet.</p>
+                    <button type="button" data-action="show-title">Show title</button>
+                </section>
+                <section class="state-panel state-error" data-state="error" aria-label="Error">
+                    <p>Something went wrong.</p>
+                    <button type="button" data-action="retry">Try again</button>
+                </section>
+                <section class="state-panel state-stale" data-state="stale" aria-label="Out of date">
+                    <span class="stale-label">Showing saved content</span>
+                    <h1 class="widget-title">Studio One</h1>
+                </section>
+                <section class="state-panel state-data" data-state="data" aria-label="Studio One">
+                    <h1 class="widget-title">Studio One</h1>
+                </section>
+            </main>
+        </div>
         <script type="module" src="/src/main.js"></script>
     </body>
 </html>
